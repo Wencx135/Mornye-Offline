@@ -325,38 +325,20 @@ class _HomeFirstState extends ConsumerState<_HomeFirst> {
                 onTap: () => unawaited(importPlaylistFile(context, this.ref)),
               ),
               folderWay,
-              finding,
               if (radio) audiobooks,
-              server,
-              devices,
             ]
           : [
               folderWay,
               if (radio) ...[radioWay, podcasts],
-              finding,
-              devices,
-              server,
               if (radio) audiobooks,
             ],
       hint: player
           ? l10n.homeNothingYetMessage
           : l10n.homeNothingYetMessageNoPlayer,
-      lead: searches
-          ? ExpressiveAction(
-              icon: Icons.search,
-              label: l10n.homeFirstFindSong,
-              onTap: () => ShellNavigationService.requestTab(ShellTab.search),
-            )
-          : addFolder,
+      lead: addFolder,
       others: [
         if (searches) addFolder,
         if (radio) playRadio,
-        if (!searches)
-          ExpressiveAction(
-            icon: Icons.extension,
-            label: l10n.searchGetExtensions,
-            onTap: () => _openExtensions(context),
-          ),
       ],
       shelves: desk
           ? [

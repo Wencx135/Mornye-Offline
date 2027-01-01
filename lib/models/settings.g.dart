@@ -104,7 +104,7 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => AppSettings(
       : skipForwardSecondsFromJson(json['skipForwardSeconds']),
   resumeRewind: json['resumeRewind'] as bool? ?? true,
   showRadioTab: json['showRadioTab'] as bool? ?? true,
-  podcastAutoRefresh: json['podcastAutoRefresh'] as bool? ?? true,
+  podcastAutoRefresh: false, // offline-only build
   podcastNewEpisodeNotice: json['podcastNewEpisodeNotice'] as bool? ?? false,
   podcastAutoDownload: json['podcastAutoDownload'] as bool? ?? false,
   podcastRemovePlayedDownloads:
@@ -174,7 +174,7 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => AppSettings(
   songMixerSplit: json['songMixerSplit'] as bool? ?? true,
   songMixerUpright: json['songMixerUpright'] as bool? ?? false,
   isFirstLaunch: json['isFirstLaunch'] as bool? ?? true,
-  checkForUpdates: json['checkForUpdates'] as bool? ?? true,
+  checkForUpdates: false, // offline-only build
   updateChannel: json['updateChannel'] as String? ?? 'stable',
   hasSearchedBefore: json['hasSearchedBefore'] as bool? ?? false,
   coverSearch: json['coverSearch'] as bool? ?? false,
@@ -234,14 +234,14 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => AppSettings(
   searchProvider: json['searchProvider'] as String?,
   defaultSearchTab: json['defaultSearchTab'] as String? ?? 'all',
   searchViewMode: json['searchViewMode'] as String? ?? 'list',
-  homeFeedProvider: json['homeFeedProvider'] as String?,
+  homeFeedProvider: '__off__', // offline-only build
   homeShortcuts:
       (json['homeShortcuts'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList() ??
       const ['shuffle', 'equalizer', 'listeningStats', 'networkStorage'],
   homeContinueListening: json['homeContinueListening'] as bool? ?? true,
-  homeRecommendations: json['homeRecommendations'] as bool? ?? true,
+  homeRecommendations: false, // offline-only build
   homeLayout: json['homeLayout'] == null
       ? const HomeLayout()
       : homeLayoutFromJson(json['homeLayout']),
@@ -271,8 +271,8 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => AppSettings(
         unknownValue: StartupTab.home,
       ) ??
       StartupTab.home,
-  showExtensionStore: json['showExtensionStore'] as bool? ?? true,
-  autoUpdateExtensions: json['autoUpdateExtensions'] as bool? ?? true,
+  showExtensionStore: json['showExtensionStore'] as bool? ?? false,
+  autoUpdateExtensions: false, // offline-only build
   heroAnimationsEnabled: json['heroAnimationsEnabled'] as bool? ?? true,
   performanceMode: json['performanceMode'] as bool? ?? true,
   forceBackdropBlur: json['forceBackdropBlur'] as bool? ?? false,

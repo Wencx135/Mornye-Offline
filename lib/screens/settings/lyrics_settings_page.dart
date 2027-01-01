@@ -148,7 +148,6 @@ class _LyricsSettingsPageState extends ConsumerState<LyricsSettingsPage> {
           if (context.isMornye && ref.watch(mornyeLiquidGlassProvider))
             const SettingsCustomRow(child: LyricsBlurSetting()),
           _timingRow(),
-          if (!isAndroidTv) _wordTimingRow(),
           _keepScreenOnRow(),
           if (android || ios) ...[
             _lockScreenRow(),
@@ -166,23 +165,11 @@ class _LyricsSettingsPageState extends ConsumerState<LyricsSettingsPage> {
           _romanizeRow(),
           _romanizedMainLineRow(),
         ],
-        _aiTranslationRow(),
-        _embedLyricsRow(),
-        if (savesLyrics) ...[
-          _lyricsModeRow(),
-          _providersRow(),
-          _bestTimingRow(),
-        ],
       ],
     ),
 
     ..._outputSlivers(),
 
-    if (savesLyrics)
-      ...settingsSectionSlivers(
-        title: context.l10n.sectionLyricsProviderOptions,
-        children: _providerOptionRows(),
-      ),
   ];
 
   /// The outputs that keep their own lyrics timing, newest first.
@@ -234,7 +221,6 @@ class _LyricsSettingsPageState extends ConsumerState<LyricsSettingsPage> {
             _sizeRow(),
             _keepScreenOnRow(),
             _timingRow(),
-            _wordTimingRow(),
           ],
         ),
       ),
@@ -285,50 +271,10 @@ class _LyricsSettingsPageState extends ConsumerState<LyricsSettingsPage> {
           children: [_romanizeRow(), _romanizedMainLineRow()],
         ),
       ),
-    SliverToBoxAdapter(
-      child: SettingsGroup(connected: true, children: [_aiTranslationRow()]),
-    ),
   ];
 
-  List<Widget> _sourceSlivers() {
-    final providerRows = _providerOptionRows();
-    final target = settingsSearchTargetOf(context);
-    return [
-      SliverToBoxAdapter(
-        child: SettingsRevealGroup(
-          children: [
-            _embedLyricsRow(),
-            SettingsReveal(
-              visible: savesLyrics,
-              label: context.l10n.lyricsMode,
-              child: _lyricsModeRow(),
-            ),
-            SettingsReveal(visible: savesLyrics, child: _providersRow()),
-            SettingsReveal(visible: savesLyrics, child: _bestTimingRow()),
-          ],
-        ),
-      ),
-      // Provider options apply only while downloads save lyrics.
-      SliverToBoxAdapter(
-        child: SettingsReveal(
-          visible:
-              savesLyrics ||
-              providerRows.any((row) => settingsRowLabel(row) == target),
-          child: SettingsSectionHeader(
-            title: context.l10n.lyricsSectionFromProviders,
-          ),
-        ),
-      ),
-      SliverToBoxAdapter(
-        child: SettingsRevealGroup(
-          children: [
-            for (final row in providerRows)
-              SettingsReveal(key: row.key, visible: savesLyrics, child: row),
-          ],
-        ),
-      ),
-    ];
-  }
+  // Offline-only build: no online lyrics sources.
+  List<Widget> _sourceSlivers() => const [];
 
   /// The text size slider without the sample line, which the picture over
   /// it shows at that size.

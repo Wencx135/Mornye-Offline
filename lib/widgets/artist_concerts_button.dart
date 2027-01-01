@@ -23,6 +23,9 @@ class ArtistConcertsButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Offline-only build: no online concert listings.
+    return const SizedBox.shrink();
+    // ignore: dead_code
     if (concerts.isEmpty) return const SizedBox.shrink();
     void open() => Navigator.of(context).push(
       slidePageRoute<void>(

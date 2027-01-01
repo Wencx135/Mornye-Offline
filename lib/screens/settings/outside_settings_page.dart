@@ -130,39 +130,12 @@ class OutsideSettingsPage extends ConsumerWidget {
           title: l10n.outsideNotices,
           children: [
             SettingsSwitchItem(
-              icon: Icons.download_done_outlined,
-              title: l10n.outsideNoticeDownloads,
-              value: look.downloads,
-              onChanged: (on) => set(look.copyWith(downloads: on)),
-            ),
-            SettingsSwitchItem(
               icon: Icons.library_music_outlined,
               title: l10n.outsideNoticeLibrary,
               value: look.library,
               onChanged: (on) => set(look.copyWith(library: on)),
               showDivider: builtInPlayer || hasVersionNotice,
             ),
-            if (builtInPlayer)
-              SettingsSwitchItem(
-                icon: Icons.podcasts,
-                title: l10n.settingsPodcastNotice,
-                subtitle: l10n.settingsPodcastNoticeSubtitle,
-                value: episodes,
-                onChanged: (on) => unawaited(_tellEpisodes(context, ref, on)),
-                showDivider: hasVersionNotice,
-              ),
-            if (hasVersionNotice)
-              SettingsSwitchItem(
-                icon: Icons.new_releases_outlined,
-                title: l10n.outsideNoticeVersions,
-                subtitle: updates
-                    ? null
-                    : l10n.outsideNoticeVersionsOff(l10n.optionsCheckUpdates),
-                value: look.versions && updates,
-                enabled: updates,
-                onChanged: (on) => set(look.copyWith(versions: on)),
-                showDivider: false,
-              ),
           ],
         ),
         if (hasHomeScreenWidgets)
@@ -187,14 +160,6 @@ class OutsideSettingsPage extends ConsumerWidget {
                     subtitle: l10n.appearancePlayerWidgetSubtitle,
                     onTap: () => unawaited(_editWidget(context)),
                   ),
-                SettingsItem(
-                  key: const ValueKey('downloads-widget-settings'),
-                  icon: Icons.downloading_outlined,
-                  title: l10n.outsideDownloadsWidget,
-                  subtitle: l10n.outsideDownloadsWidgetSubtitle,
-                  onTap: () => unawaited(_editWidget(context, downloads: true)),
-                  showDivider: false,
-                ),
               ],
             ],
           ),

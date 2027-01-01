@@ -300,54 +300,9 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
   /// Every part in one list, as in Mornye and on a TV.
   List<Widget> _allSlivers() {
     final colorScheme = Theme.of(context).colorScheme;
+    // Offline-only build: download location/naming/organization settings
+    // are gone; only local storage access remains.
     return [
-      ...settingsSectionSlivers(
-        title: context.l10n.setupDownloadLocationTitle,
-        children: [
-          _downloadDirectoryRow(),
-          _networkDestinationRow(),
-          if (settings.networkDownloadFolder.isNotEmpty)
-            _useLocalDownloadsRow(),
-        ],
-      ),
-      _safAccessLostSliver(),
-
-      ...settingsSectionSlivers(
-        title: context.l10n.sectionFileSettings,
-        children: [
-          _filenameFormatRow(),
-          _singleFilenameFormatRow(),
-          _saveFolderCoverRow(),
-          if (settings.saveFolderCover) _folderCoverSizeRow(),
-          _saveMotionArtworkRow(),
-        ],
-      ),
-
-      ...settingsSectionSlivers(
-        title: context.l10n.downloadFolderOrganization,
-        children: [
-          _separateSinglesRow(),
-          _folderTemplateRow(),
-          if (settings.separateSingles) _albumFolderStructureRow(),
-          if (!settings.separateSingles) _folderOrganizationRow(),
-          _playlistFolderRow(),
-          _albumArtistFoldersRow(),
-          // The desktop form shows both filters as checkboxes, with no
-          // row to fold them away.
-          if (!MornyeSettingsForm.of(context)) _artistFiltersFoldRow(),
-          if (_artistFolderFiltersExpanded ||
-              MornyeSettingsForm.of(context)) ...[
-            _primaryArtistOnlyRow(),
-            _filterContributingRow(),
-          ],
-        ],
-      ),
-
-      ...settingsSectionSlivers(
-        title: context.l10n.sectionExistingDownloads,
-        children: [_reorganizeRow(), _removeEmptyFoldersRow()],
-      ),
-
       SliverToBoxAdapter(
         child: SettingsRevealSlot(
           child: _android && _androidSdkVersion >= 33
@@ -554,42 +509,10 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
     );
   }
 
-  /// Material's part: where downloads go and how they are named, then the
-  /// folders and what puts older downloads in the same order.
+  /// Material's part.
   List<Widget> _partSlivers() {
     final l10n = context.l10n;
     return [
-      SliverToBoxAdapter(
-        child: SettingsSectionHeader(title: l10n.setupDownloadLocationTitle),
-      ),
-      SliverToBoxAdapter(
-        child: SettingsRevealGroup(
-          children: [
-            _downloadDirectoryRow(),
-            _networkDestinationRow(),
-            SettingsReveal(
-              visible: settings.networkDownloadFolder.isNotEmpty,
-              child: _useLocalDownloadsRow(),
-            ),
-          ],
-        ),
-      ),
-      _safAccessLostSliver(),
-      ...settingsSectionSlivers(
-        title: l10n.filesNamesTitle,
-        connected: true,
-        children: [_filenameFormatRow(), _singleFilenameFormatRow()],
-      ),
-      ..._folderSlivers(),
-      ...settingsSectionSlivers(
-        title: l10n.sectionExistingDownloads,
-        connected: true,
-        children: [
-          _reorganizeRow(subtitle: l10n.filesReorganizeHint),
-          _removeEmptyFoldersRow(),
-        ],
-      ),
-      // Rarely needed, so last; Android 13 and later only.
       SliverToBoxAdapter(
         child: SettingsRevealSlot.section(
           visible: _android && _androidSdkVersion >= 33,

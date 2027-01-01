@@ -29,7 +29,7 @@ internal object AppActionBridge : FlutterEngine.EngineLifecycleListener {
     const val EXTRA_ACTION = "com.zarz.mornye.extra.APP_ACTION"
 
     /** Ids of AppAction in Dart, in the order the icon's menu shows them. */
-    val ids = listOf("shuffle", "loved", "recognize", "search")
+    val ids = listOf("shuffle", "loved") // offline-only: no recognize/search
 
     /** The page download notifications open, a NotificationPage in Dart. */
     const val PAGE_DOWNLOADS = "downloads"

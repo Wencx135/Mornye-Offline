@@ -938,18 +938,8 @@ class MusicPlayerRuntime {
         handler,
         isLoved: (item) => _notification.isLoved(item),
       );
-      // Desktop presence goes through the Rust IPC client instead of the SDK.
-      if (dependencies.isAndroid || dependencies.isIOS || isDesktopPlatform) {
-        DiscordPresenceService.instance.bind(handler);
-      }
-      // Every service counts the same listen and keeps its own queue.
-      for (final scrobbler in <Scrobbler>[lastfm, librefm, listenBrainz]) {
-        scrobbler.bind(
-          handler,
-          unknownTitle: () => unknownTitle,
-          unknownArtist: () => unknownArtist,
-        );
-      }
+      // Offline-only build: Discord presence and scrobblers
+      // (Last.fm/Libre.fm/ListenBrainz) are never bound.
       return handler;
     } catch (error, stack) {
       _log.e('Failed to initialize playback', error, stack);

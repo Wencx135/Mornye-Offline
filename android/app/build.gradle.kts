@@ -156,7 +156,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.zarz.mornye"
+        applicationId = "com.zarz.mornye.offline"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = flutter.minSdkVersion
         targetSdk = 37
@@ -195,6 +195,7 @@ android {
         }
 
         release {
+            versionNameSuffix = "-offline"
             // For local builds: use release signing if key.properties exists
             // For CI builds: APK is signed by GitHub Action after build
             signingConfig = if (keystorePropertiesFile.exists()) {

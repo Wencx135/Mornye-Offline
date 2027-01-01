@@ -51,13 +51,6 @@ class AppSettingsPage extends ConsumerWidget {
       connected: true,
       children: [
         rows.startupTab(),
-        rows.extensionStore(),
-        rows.autoUpdateExtensions(
-          context.l10n.optionsAutoUpdateExtensionsSubtitle,
-        ),
-        rows.verificationBrowser(),
-        rows.checkForUpdates(showDivider: settings.checkForUpdates),
-        if (settings.checkForUpdates) rows.updateChannel(),
       ],
     ),
 
@@ -83,27 +76,6 @@ class AppSettingsPage extends ConsumerWidget {
         child: SettingsRevealGroup(
           children: [
             rows.startupTab(),
-            // A computer lists both, and without the built-in player there is
-            // no Radio to choose instead.
-            if (!isDesktopPlatform && settings.usesBuiltInPlayer)
-              rows.settingsTab(),
-            rows.extensionStore(),
-          ],
-        ),
-      ),
-      SliverToBoxAdapter(
-        child: SettingsSectionHeader(title: l10n.appSettingsUpdates),
-      ),
-      SliverToBoxAdapter(
-        child: SettingsRevealGroup(
-          children: [
-            rows.checkForUpdates(),
-            SettingsReveal(
-              visible: settings.checkForUpdates,
-              label: l10n.optionsUpdateChannel,
-              child: rows.updateChannel(),
-            ),
-            rows.autoUpdateExtensions(l10n.optionsAutoUpdateExtensionsShort),
           ],
         ),
       ),
@@ -212,7 +184,6 @@ class _AppRows {
     description: context.l10n.optionsStartupTabSubtitle,
     labels: {
       StartupTab.home.name: context.l10n.navHome,
-      StartupTab.search.name: context.l10n.mornyeSearch,
       StartupTab.library.name: context.l10n.navLibrary,
       if (settings.showsRadioTab) StartupTab.radio.name: context.l10n.navRadio,
     },

@@ -186,10 +186,22 @@ class MenuLayout {
               .expand((group) => group)
               .where((action) => action.kind == MenuKind.play)
               .firstOrNull;
+    // Offline-only build: download, wishlist, website and online
+    // find-details/find-lyrics actions never appear on a menu.
+    const onlineKinds = {
+      MenuKind.download,
+      MenuKind.downloadNext,
+      MenuKind.wishlist,
+      MenuKind.website,
+      MenuKind.downloadEpisode,
+      MenuKind.findDetails,
+      MenuKind.findLyrics,
+    };
     final all = [
       for (final group in groups)
         for (final action in group)
-          if (!identical(action, play)) action,
+          if (!identical(action, play) && !onlineKinds.contains(action.kind))
+            action,
     ];
     MenuSpot? spotOf(ContextMenuAction action) =>
         action.destructive ? null : action.kind?.spot;
@@ -252,6 +264,7 @@ class MenuLayout {
     for (final group in groups) {
       final here = <MenuLine>[];
       for (final action in group) {
+        if (onlineKinds.contains(action.kind)) continue;
         if (placed.contains(action)) continue;
         if (action.destructive) {
           removals.add(MenuActionLine(action));

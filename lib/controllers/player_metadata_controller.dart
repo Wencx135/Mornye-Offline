@@ -159,11 +159,8 @@ class PlayerMetadataController extends ChangeNotifier {
   bool get instrumental =>
       _lyrics.isEmpty && isInstrumentalLyricsMarker(_lyricsRaw);
 
-  /// Only songs: a station's name or an episode title finds no lyrics.
-  bool get canSearchOnline =>
-      mediaKindOf(_item).isSong &&
-      (_item?.title.trim().isNotEmpty ?? false) &&
-      (_item?.artist?.trim().isNotEmpty ?? false);
+  /// Offline-only build: lyrics are never searched online.
+  bool get canSearchOnline => false;
 
   PlayerLyricsEdit? beginLyricsEdit() {
     final item = _item;

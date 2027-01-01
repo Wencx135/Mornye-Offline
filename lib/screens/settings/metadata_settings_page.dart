@@ -45,44 +45,15 @@ class MetadataSettingsPage extends ConsumerWidget {
 
   /// The page as Mornye and a television show it.
   List<Widget> _allSlivers(BuildContext context, _MetadataRows rows) {
-    final embed = rows.settings.embedMetadata;
-    return [
-      ...settingsSectionSlivers(
-        title: context.l10n.sectionDownload,
-        children: [
-          rows.embed(),
-          if (embed) ...[
-            rows.artistTagMode(),
-            rows.separators(),
-            rows.coverSize(),
-            rows.replayGain(),
-          ],
-        ],
-      ),
-
-      SliverToBoxAdapter(
-        child: SettingsRevealSlot.section(
-          visible: embed,
-          title: context.l10n.downloadMetadataTags,
-          children: [
-            for (final tag in _downloadTags(context)) rows.downloadTag(tag),
-          ],
-        ),
-      ),
-
-      ..._providerAndDuplicateSlivers(context, rows),
-    ];
+    // Offline-only build: download-tagging settings are gone; only the
+    // local duplicate/quality-variant options remain.
+    return [..._providerAndDuplicateSlivers(context, rows)];
   }
 
   List<Widget> _providerAndDuplicateSlivers(
     BuildContext context,
     _MetadataRows rows,
   ) => [
-    ...settingsSectionSlivers(
-      title: context.l10n.sectionMetadataProviders,
-      children: [rows.providers()],
-    ),
-
     ...settingsSectionSlivers(
       title: context.l10n.sectionDuplicates,
       children: [rows.deduplicate(), rows.qualityVariants()],
@@ -92,65 +63,7 @@ class MetadataSettingsPage extends ConsumerWidget {
   /// Material's part: everything hangs on Embed Metadata, so it comes first
   /// and the tag switches follow while tags are written.
   List<Widget> _partSlivers(BuildContext context, _MetadataRows rows) {
-    final l10n = context.l10n;
-    final embed = rows.settings.embedMetadata;
-    final tags = _downloadTags(context);
-    return [
-      SliverToBoxAdapter(
-        child: SettingsSectionHeader(title: l10n.sectionDownload),
-      ),
-      SliverToBoxAdapter(
-        child: SettingsRevealGroup(
-          children: [
-            rows.embed(),
-            SettingsReveal(
-              visible: embed,
-              label: l10n.optionsEmbeddedCoverSize,
-              child: rows.coverSize(),
-            ),
-            SettingsReveal(visible: embed, child: rows.replayGain()),
-            SettingsReveal(
-              visible: embed,
-              label: l10n.optionsArtistTagMode,
-              child: rows.artistTagMode(),
-            ),
-            SettingsReveal(visible: embed, child: rows.separators()),
-          ],
-        ),
-      ),
-      // The tag switches mean nothing while no tags are written.
-      SliverToBoxAdapter(
-        child: SettingsReveal(
-          visible: embed,
-          label: l10n.downloadMetadataTags,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SettingsSectionHeader(title: l10n.downloadMetadataTags),
-              SettingsGroup(
-                connected: true,
-                children: [
-                  for (final tag in tags)
-                    tag.key == tags.first.key
-                        // A search for the Tags heading lands on its first row.
-                        ? SettingsSearchTarget(
-                            key: ValueKey(tag.key),
-                            label: l10n.downloadMetadataTags,
-                            child: rows.downloadTag(tag),
-                          )
-                        : KeyedSubtree(
-                            key: ValueKey(tag.key),
-                            child: rows.downloadTag(tag),
-                          ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-      ..._providerAndDuplicateSlivers(context, rows),
-    ];
+    return [..._providerAndDuplicateSlivers(context, rows)];
   }
 
   /// The optional tags a download writes, each with its own switch.

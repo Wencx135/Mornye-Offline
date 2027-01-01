@@ -170,6 +170,9 @@ class _CollectionSuggestionsSliverState
 
   @override
   Widget build(BuildContext context) {
+    // Offline-only build: no online recommendations.
+    return const LateSliver(sliver: null);
+    // ignore: dead_code
     final source = collectionSuggestionsProvider(
       CollectionSuggestionsRequest(
         key: widget.collectionKey,

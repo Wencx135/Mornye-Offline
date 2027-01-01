@@ -516,6 +516,15 @@ Future<_Source?> _askSource(
   required String title,
   required int songs,
   required String onlineHint,
+  // Offline-only build: always the Library, never the online page.
+}) async => _Source.library;
+
+// ignore: unused_element
+Future<_Source?> _askSourceOnline(
+  BuildContext context, {
+  required String title,
+  required int songs,
+  required String onlineHint,
 }) => showAppBottomSheet<_Source>(
   context: context,
   useRootNavigator: true,

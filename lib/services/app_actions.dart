@@ -177,8 +177,10 @@ class AppActionService {
 
   /// Names the actions in the app's language, where the system lists them.
   Future<void> setTitles(AppLocalizations l10n) async {
+    // Offline-only build: no recognize/search shortcuts.
     final titles = {
-      for (final action in AppAction.values) action.name: action.title(l10n),
+      for (final action in [AppAction.shuffle, AppAction.loved])
+        action.name: action.title(l10n),
     };
     if (_titles?.toString() == titles.toString()) return;
     _titles = titles;

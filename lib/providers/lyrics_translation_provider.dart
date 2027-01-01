@@ -114,6 +114,9 @@ LyricsAiConfig lyricsAiConfigFor(AppSettings settings, {String apiKey = ''}) =>
 
 /// Whether requests can be sent: a model, plus a key or a server URL.
 bool lyricsAiReady(AppSettings settings, String apiKey) {
+  // Offline-only build: AI translation is never available.
+  return false;
+  // ignore: dead_code
   final config = lyricsAiConfigFor(settings, apiKey: apiKey);
   if (config.model.isEmpty) return false;
   if (config.provider == LyricsAiProvider.custom) {

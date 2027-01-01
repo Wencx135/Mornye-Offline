@@ -809,8 +809,7 @@ class _EagerInitializationState extends ConsumerState<EagerInitialization>
             (_) => unawaited(_completeExtensionCallback()),
           );
       // After the callback subscription, so a launch URL is not missed.
-      _deepLinks = DesktopDeepLinks(handleCallbacks: isDesktopPlatform)
-        ..start();
+      // Offline-only build: deep links are not handled.
       if (isDesktopPlatform) {
         listenDesktopWindowFullScreen();
         bindDesktopFullScreenLyrics();

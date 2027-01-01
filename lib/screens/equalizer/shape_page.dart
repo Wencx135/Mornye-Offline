@@ -876,7 +876,10 @@ class _SoundCells extends ConsumerWidget {
           compact: compact,
           onTap: onOutputs,
         ),
-      _SoundCell(
+      // Offline-only build: AutoEq data is fetched online, so its entry
+      // is removed. Manual equalizer bands remain.
+      if (false)
+        _SoundCell(
         icon: on ? Icons.check_circle : Icons.hearing,
         title: 'AutoEq',
         note: blocked
@@ -906,6 +909,7 @@ class _SoundCells extends ConsumerWidget {
         onTap: onHeadphones,
       ),
     ];
+    if (cells.isEmpty) return const SizedBox.shrink();
     return Row(
       mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
       spacing: 3,

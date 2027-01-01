@@ -1460,13 +1460,8 @@ class _QueueTabState extends ConsumerState<QueueTab> {
     // The pager shows pending downloads inline. Section pages keep them on
     // Downloads, so adding a download can leave Songs and Playlists alone.
     // Watch once here to avoid a subscription per PageView item build.
-    final notCompletedItemIds = hasQueueItems && widget.librarySection == null
-        ? ref.watch(
-            downloadQueueLookupProvider.select(
-              (lookup) => lookup.notCompletedItemIds,
-            ),
-          )
-        : const <String>[];
+    // Offline-only build: pending downloads never show inline.
+    const notCompletedItemIds = <String>[];
     // Rewind replays what the built-in player recorded.
     final playerUi = ref.watch(playerUiEnabledProvider);
     final listeningStatisticsEnabled =

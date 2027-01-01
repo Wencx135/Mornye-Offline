@@ -38,6 +38,9 @@ String songPartsProblemText(AppLocalizations l10n, Object error) =>
 /// Offers the model that tells every part of a song apart, and answers
 /// whether it is here in the end. The download goes on without the sheet.
 Future<bool> offerSongPartsModel(BuildContext context, WidgetRef ref) async {
+  // Offline-only build: the stem-separation model is never downloaded.
+  return false;
+  // ignore: dead_code
   final l10n = context.l10n;
   final model = ref.read(songPartsModelProvider.notifier);
   await showAppBottomSheet<void>(

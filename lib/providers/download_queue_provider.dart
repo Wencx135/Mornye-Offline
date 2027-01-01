@@ -474,9 +474,8 @@ class DownloadQueueNotifier extends Notifier<DownloadQueueState> {
         // worker are awaiting. Append them without deduplicating track IDs:
         // distinct requests/quality variants are deliberately separate items.
         items: [...normalizedPendingItems, ...state.items],
-        isPaused:
-            _startupPausedOverride ??
-            (normalizedPendingItems.isNotEmpty && restorePaused),
+        // Offline-only build: a restored queue never resumes downloading.
+        isPaused: true,
       );
       _isLoaded = true;
       _queueStorageReady = true;

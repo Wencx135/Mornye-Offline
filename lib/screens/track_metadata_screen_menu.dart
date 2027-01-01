@@ -262,7 +262,7 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
           icon: Icons.download_outlined,
           label: l10n.trackRedownload,
           group: _MenuGroup.files,
-          kind: MenuKind.hostedTool,
+          kind: MenuKind.download, // offline-only: filtered out
           onTap: () => redownloadTrack(
             screenContext,
             ref,
@@ -314,7 +314,7 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
           label: l10n.trackOpenOn,
           dividerAbove: true,
           group: _MenuGroup.share,
-          kind: MenuKind.asks,
+          kind: MenuKind.website, // offline-only: filtered out
           onTap: () => OpenOnPlatformSheet.show(
             screenContext,
             spotifyId: _spotifyId ?? '',

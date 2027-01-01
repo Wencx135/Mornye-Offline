@@ -117,16 +117,6 @@ class _LibrarySettingsPageState extends ConsumerState<LibrarySettingsPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             AppSheetOption(
-              leading: const AppIcon(Icons.download_outlined),
-              title: Text(sheet.l10n.downloadAgain),
-              subtitle: Text(
-                sheet.l10n.libraryCleanupDownloadAgainSubtitle(songs.length),
-              ),
-              onTap: () => continueInSheet(sheet, () async {
-                if (mounted) await redownloadMissingSongs(context, songs);
-              }),
-            ),
-            AppSheetOption(
               leading: const AppIcon(Icons.delete_outline),
               title: Text(sheet.l10n.libraryCleanupRemove),
               subtitle: Text(
@@ -575,7 +565,6 @@ class _LibrarySettingsPageState extends ConsumerState<LibrarySettingsPage> {
           _albumFormatRow(),
           _albumTimeRow(),
           _artistGroupingRow(),
-          _artistPicturesRow(),
           if (_swipeOffered) _swipeRow(),
           _songTapRow(),
         ],
@@ -643,11 +632,6 @@ class _LibrarySettingsPageState extends ConsumerState<LibrarySettingsPage> {
               else ...[
                 _scanRow(),
                 _forceFullScanRow(),
-                _reEnrichRow(actions),
-                if (actions.bulkArtworkRunning)
-                  _artworkProgress()
-                else
-                  _findArtworkRow(actions),
               ],
               _findMovedRow(actions),
               _cleanupRow(actions),
@@ -1228,7 +1212,6 @@ class _LibrarySettingsPageState extends ConsumerState<LibrarySettingsPage> {
         _qualityRow(),
         _albumFormatRow(),
         _albumTimeRow(),
-        _artistPicturesRow(subtitle: context.l10n.libraryArtistPicturesShort),
         _artistGroupingRow(),
       ],
     ),
@@ -1271,20 +1254,6 @@ class _LibrarySettingsPageState extends ConsumerState<LibrarySettingsPage> {
                   child: actions.isScanning
                       ? _scanProgress()
                       : _forceFullScanRow(),
-                ),
-                SettingsReveal(
-                  key: const ValueKey('re-enrich'),
-                  visible: idle,
-                  label: l10n.libraryReEnrichAll,
-                  child: _reEnrichRow(actions),
-                ),
-                SettingsReveal(
-                  key: const ValueKey('artwork'),
-                  visible: idle,
-                  label: l10n.libraryFindArtwork,
-                  child: actions.bulkArtworkRunning
-                      ? _artworkProgress()
-                      : _findArtworkRow(actions),
                 ),
                 SettingsReveal(
                   key: const ValueKey('moved'),

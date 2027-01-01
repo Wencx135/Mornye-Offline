@@ -173,10 +173,6 @@ PlaybackSettingsSection playbackSectionFor(
         l10n.sectionPlayer: controls,
         l10n.libraryExternalPlayer: controls,
         l10n.libraryBuiltInPreviewPlayer: controls,
-        'Discord': accounts,
-        'Last.fm': accounts,
-        'Libre.fm': accounts,
-        'ListenBrainz': accounts,
       }[label] ??
       PlaybackSettingsSection.sound;
 }
@@ -689,39 +685,8 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
 
   /// The accounts as one connected group; a search for a service lands on
   /// its card.
-  List<Widget> _accountRunSlivers() {
-    final runtime = ref.read(musicPlayerRuntimeProvider);
-    final accounts = <(String, Widget Function(AccountRun run))>[
-      if (Platform.isAndroid || Platform.isIOS || isDesktopPlatform)
-        ('Discord', (run) => DiscordPresenceSettings(run: run, brief: true)),
-      ('Last.fm', (run) => LastfmSettings(service: runtime.lastfm, run: run)),
-      (
-        'Libre.fm',
-        (run) => LastfmSettings(
-          service: runtime.librefm,
-          serviceName: 'Libre.fm',
-          logo: AccountLogo.librefm,
-          run: run,
-        ),
-      ),
-      (
-        'ListenBrainz',
-        (run) => ListenBrainzSettings(service: runtime.listenBrainz, run: run),
-      ),
-    ];
-    return [
-      for (final (index, (label, account)) in accounts.indexed)
-        SliverToBoxAdapter(
-          child: SettingsSearchTarget(
-            label: label,
-            child: account((
-              first: index == 0,
-              last: index == accounts.length - 1,
-            )),
-          ),
-        ),
-    ];
-  }
+  // Offline-only build: no Discord/Last.fm/Libre.fm/ListenBrainz.
+  List<Widget> _accountRunSlivers() => const [];
 
   Widget _heading(String title) =>
       SliverToBoxAdapter(child: SettingsSectionHeader(title: title));
@@ -1625,34 +1590,7 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
   );
 
   /// Discord, Last.fm, Libre.fm and ListenBrainz, each under its header.
-  List<Widget> _accountSlivers() => [
-    if (Platform.isAndroid || Platform.isIOS || isDesktopPlatform) ...[
-      const SliverToBoxAdapter(child: SettingsSectionHeader(title: 'Discord')),
-      const SliverToBoxAdapter(child: DiscordPresenceSettings()),
-    ],
-    const SliverToBoxAdapter(child: SettingsSectionHeader(title: 'Last.fm')),
-    SliverToBoxAdapter(
-      child: LastfmSettings(
-        service: ref.read(musicPlayerRuntimeProvider).lastfm,
-      ),
-    ),
-    const SliverToBoxAdapter(child: SettingsSectionHeader(title: 'Libre.fm')),
-    SliverToBoxAdapter(
-      child: LastfmSettings(
-        service: ref.read(musicPlayerRuntimeProvider).librefm,
-        serviceName: 'Libre.fm',
-        logo: AccountLogo.librefm,
-      ),
-    ),
-    const SliverToBoxAdapter(
-      child: SettingsSectionHeader(title: 'ListenBrainz'),
-    ),
-    SliverToBoxAdapter(
-      child: ListenBrainzSettings(
-        service: ref.read(musicPlayerRuntimeProvider).listenBrainz,
-      ),
-    ),
-  ];
+  List<Widget> _accountSlivers() => const [];
 
   /// The desktop and iOS output sections; Android's is built from rows.
   Widget _dolbyLoudnessChoice() => _WindowsDolbyLoudnessChoice(

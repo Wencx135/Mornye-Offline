@@ -27,9 +27,8 @@ import 'package:mornye/utils/logger.dart';
 final _log = AppLogger('LinkClient');
 
 /// Whether this device runs the phone side of Mornye Link.
-final linkClientSupportedProvider = Provider<bool>(
-  (ref) => Platform.isAndroid || Platform.isIOS,
-);
+// Offline-only build: Mornye Link never runs.
+final linkClientSupportedProvider = Provider<bool>((ref) => false);
 
 /// Device inputs of the client, replaced in tests.
 class LinkClientEnvironment {

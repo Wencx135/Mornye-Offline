@@ -901,8 +901,8 @@ class AppSettings {
     this.skipBackSeconds = 15,
     this.skipForwardSeconds = 30,
     this.resumeRewind = true,
-    this.showRadioTab = true,
-    this.podcastAutoRefresh = true,
+    this.showRadioTab = false,
+    this.podcastAutoRefresh = false,
     this.podcastNewEpisodeNotice = false,
     this.podcastAutoDownload = false,
     this.podcastRemovePlayedDownloads = true,
@@ -954,7 +954,7 @@ class AppSettings {
     this.songMixerSplit = true,
     this.songMixerUpright = false,
     this.isFirstLaunch = true,
-    this.checkForUpdates = true,
+    this.checkForUpdates = false,
     this.updateChannel = 'stable',
     this.hasSearchedBefore = false,
     this.coverSearch = false,
@@ -986,15 +986,15 @@ class AppSettings {
     this.searchProvider,
     this.defaultSearchTab = 'all',
     this.searchViewMode = 'list',
-    this.homeFeedProvider,
+    this.homeFeedProvider = homeFeedProviderOff,
     this.homeShortcuts = const [
       'shuffle',
       'equalizer',
       'listeningStats',
-      'networkStorage',
+      'loved',
     ],
     this.homeContinueListening = true,
-    this.homeRecommendations = true,
+    this.homeRecommendations = false, // offline-only build
     this.homeLayout = const HomeLayout(),
     this.outsideLook = const OutsideLook(),
     this.lockPlayer = const LockPlayerLook(),
@@ -1004,8 +1004,8 @@ class AppSettings {
     this.singleFilenameFormat = '{title} - {artist}',
     this.albumFolderStructure = 'artist_album',
     this.startupTab = StartupTab.home,
-    this.showExtensionStore = true,
-    this.autoUpdateExtensions = true,
+    this.showExtensionStore = false,
+    this.autoUpdateExtensions = false,
     this.heroAnimationsEnabled = true,
     this.performanceMode = true,
     this.forceBackdropBlur = false,
@@ -1108,11 +1108,11 @@ class AppSettings {
   /// that only shape the built-in player are hidden.
   bool get usesBuiltInPlayer => playerMode == 'internal';
 
-  /// Whether Radio is a destination: switched on, and this app plays.
-  bool get showsRadioTab => showRadioTab && usesBuiltInPlayer;
+  /// Offline-only build: Radio is never a destination.
+  bool get showsRadioTab => false;
 
   StartupTab get effectiveStartupTab =>
-      startupTab == StartupTab.radio && !showsRadioTab
+      startupTab == StartupTab.radio || startupTab == StartupTab.search
       ? StartupTab.home
       : startupTab;
 
@@ -1422,7 +1422,7 @@ class AppSettings {
       skipForwardSeconds: skipForwardSeconds ?? this.skipForwardSeconds,
       resumeRewind: resumeRewind ?? this.resumeRewind,
       showRadioTab: showRadioTab ?? this.showRadioTab,
-      podcastAutoRefresh: podcastAutoRefresh ?? this.podcastAutoRefresh,
+      podcastAutoRefresh: false, // offline-only build
       podcastNewEpisodeNotice:
           podcastNewEpisodeNotice ?? this.podcastNewEpisodeNotice,
       podcastAutoDownload: podcastAutoDownload ?? this.podcastAutoDownload,
@@ -1488,7 +1488,7 @@ class AppSettings {
       songMixerSplit: songMixerSplit ?? this.songMixerSplit,
       songMixerUpright: songMixerUpright ?? this.songMixerUpright,
       isFirstLaunch: isFirstLaunch ?? this.isFirstLaunch,
-      checkForUpdates: checkForUpdates ?? this.checkForUpdates,
+      checkForUpdates: false, // offline-only build
       updateChannel: updateChannel ?? this.updateChannel,
       hasSearchedBefore: hasSearchedBefore ?? this.hasSearchedBefore,
       coverSearch: coverSearch ?? this.coverSearch,
@@ -1533,13 +1533,11 @@ class AppSettings {
           : (searchProvider ?? this.searchProvider),
       defaultSearchTab: defaultSearchTab ?? this.defaultSearchTab,
       searchViewMode: searchViewMode ?? this.searchViewMode,
-      homeFeedProvider: clearHomeFeedProvider
-          ? null
-          : (homeFeedProvider ?? this.homeFeedProvider),
+      homeFeedProvider: homeFeedProviderOff, // offline-only build
       homeShortcuts: homeShortcuts ?? this.homeShortcuts,
       homeContinueListening:
           homeContinueListening ?? this.homeContinueListening,
-      homeRecommendations: homeRecommendations ?? this.homeRecommendations,
+      homeRecommendations: false, // offline-only build
       homeLayout: homeLayout ?? this.homeLayout,
       outsideLook: outsideLook ?? this.outsideLook,
       lockPlayer: lockPlayer ?? this.lockPlayer,
@@ -1550,7 +1548,7 @@ class AppSettings {
       albumFolderStructure: albumFolderStructure ?? this.albumFolderStructure,
       startupTab: startupTab ?? this.startupTab,
       showExtensionStore: showExtensionStore ?? this.showExtensionStore,
-      autoUpdateExtensions: autoUpdateExtensions ?? this.autoUpdateExtensions,
+      autoUpdateExtensions: false, // offline-only build
       heroAnimationsEnabled:
           heroAnimationsEnabled ?? this.heroAnimationsEnabled,
       performanceMode: performanceMode ?? this.performanceMode,

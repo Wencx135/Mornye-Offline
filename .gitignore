@@ -112,3 +112,10 @@ NUL
 *.log
 hs_err_*.log
 flutter_*.log
+
+# Offline fork: local signing / build leftovers
+*.jks
+*.keystore
+key.properties
+*.hprof
+*.apk

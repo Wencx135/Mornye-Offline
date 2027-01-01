@@ -311,18 +311,7 @@ class LibraryTrackSelectionBar extends StatelessWidget {
     );
 
     final fileActions = <Widget>[
-      if (onQueueFlac != null && flacEligibleCount > 0)
-        SelectionActionButton(
-          id: SelectionActionId.flacUpgrade,
-          icon: Icons.download_for_offline_outlined,
-          label: '${context.l10n.queueFlacAction} ($flacEligibleCount)',
-          onPressed: onQueueFlac,
-          colorScheme: colorScheme,
-          group: SelectionActionGroup.file,
-        ),
       tagTool(ReEnrichTask.editDetails),
-      tagTool(ReEnrichTask.findLyrics),
-      tagTool(ReEnrichTask.reEnrich),
       SelectionActionButton(
         id: SelectionActionId.convert,
         icon: Icons.swap_horiz,

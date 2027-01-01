@@ -43,13 +43,6 @@ class AboutPage extends StatelessWidget {
                 connected: true,
                 children: [
                   SettingsItem(
-                    icon: Icons.favorite_border,
-                    title: context.l10n.settingsDonate,
-                    subtitle: context.l10n.settingsDonateSubtitle,
-                    onTap: () =>
-                        pushPage<void>(context, (_) => const DonatePage()),
-                  ),
-                  SettingsItem(
                     icon: Icons.article_outlined,
                     title: context.l10n.logTitle,
                     subtitle: context.l10n.settingsLogsSubtitle,
@@ -118,133 +111,10 @@ class AboutPage extends StatelessWidget {
                 githubUsername: 'sachinsenal0x64',
                 showDivider: true,
               ),
-              _AboutSettingsItem(
-                icon: Icons.swap_horiz_rounded,
-                title: 'UniTune',
-                subtitle: context.l10n.aboutUnituneDesc,
-                onTap: () => _launchUrl(
-                  context,
-                  'https://github.com/FlazeIGuess/unitune-api',
-                ),
-                showDivider: true,
-              ),
-              _AboutSettingsItem(
-                icon: Icons.library_music_outlined,
-                title: 'MusicBrainz',
-                subtitle: context.l10n.aboutMusicBrainzDesc,
-                onTap: () => _launchUrl(context, 'https://musicbrainz.org'),
-                showDivider: true,
-              ),
-              _AboutSettingsItem(
-                icon: Icons.radio_outlined,
-                title: 'Radio Browser',
-                subtitle: context.l10n.aboutRadioBrowserDesc,
-                onTap: () =>
-                    _launchUrl(context, 'https://www.radio-browser.info/'),
-                showDivider: true,
-              ),
-              _AboutSettingsItem(
-                icon: Icons.hub_outlined,
-                title: 'Squigly',
-                subtitle: context.l10n.aboutSquiglyDesc,
-                onTap: () => _launchUrl(context, 'https://squigly.link'),
-                showDivider: true,
-              ),
-              _AboutSettingsItem(
-                icon: Icons.headphones_outlined,
-                title: 'AutoEq',
-                subtitle: context.l10n.aboutAutoEqDesc,
-                onTap: () => _launchUrl(context, AutoEqDirectory.siteUrl),
-                showDivider: true,
-              ),
-              _AboutSettingsItem(
-                icon: Icons.lyrics_outlined,
-                title: 'Zarz-LRC',
-                subtitle: context.l10n.lyricsProviderZarzLrcDesc,
-                onTap: () => _launchUrl(
-                  context,
-                  'https://api.zarz.moe/apple-music/docs',
-                ),
-                showDivider: true,
-              ),
-              _AboutSettingsItem(
-                icon: Icons.lyrics_outlined,
-                title: 'Paxsenix',
-                subtitle: context.l10n.lyricsProviderPaxsenixDesc,
-                onTap: () => _launchUrl(context, 'https://lyrics.paxsenix.org'),
-                showDivider: false,
-              ),
             ],
           ),
 
-          ...settingsSectionSlivers(
-            title: context.l10n.aboutLinks,
-            connected: true,
-            children: [
-              _AboutSettingsItem(
-                icon: Icons.phone_android,
-                title: context.l10n.aboutMobileSource,
-                subtitle: 'github.com/${AppInfo.githubRepo}',
-                onTap: () => _launchUrl(context, AppInfo.githubUrl),
-                showDivider: true,
-              ),
-              _AboutSettingsItem(
-                icon: Icons.lyrics_outlined,
-                title: context.l10n.aboutLyricsWebsite,
-                subtitle: 'lyrics.zarz.moe',
-                onTap: () => _launchUrl(context, 'https://lyrics.zarz.moe'),
-                showDivider: true,
-              ),
-              _AboutSettingsItem(
-                icon: Icons.monitor_heart_outlined,
-                title: context.l10n.aboutServiceStatus,
-                subtitle: 'status.zarz.moe',
-                onTap: () => _launchUrl(context, 'https://status.zarz.moe'),
-                showDivider: true,
-              ),
-              _AboutSettingsItem(
-                icon: Icons.bug_report_outlined,
-                title: context.l10n.aboutReportIssue,
-                subtitle: context.l10n.aboutReportIssueSubtitle,
-                onTap: () =>
-                    _launchUrl(context, '${AppInfo.githubUrl}/issues/new'),
-                showDivider: true,
-              ),
-              _AboutSettingsItem(
-                icon: Icons.lightbulb_outline,
-                title: context.l10n.aboutFeatureRequest,
-                subtitle: context.l10n.aboutFeatureRequestSubtitle,
-                onTap: () => _launchUrl(
-                  context,
-                  '${AppInfo.githubUrl}/issues/new'
-                  '?template=feature_request.yml',
-                ),
-                showDivider: false,
-              ),
-            ],
-          ),
 
-          ...settingsSectionSlivers(
-            title: context.l10n.aboutSocial,
-            connected: true,
-            children: [
-              _AboutSettingsItem(
-                icon: Icons.telegram,
-                title: context.l10n.aboutTelegramChannel,
-                subtitle: context.l10n.aboutTelegramChannelSubtitle,
-                onTap: () => _launchUrl(context, 'https://t.me/mornyeupdates'),
-                showDivider: true,
-              ),
-              _AboutSettingsItem(
-                icon: Icons.forum_outlined,
-                title: context.l10n.aboutTelegramChat,
-                subtitle: context.l10n.aboutTelegramChatSubtitle,
-                onTap: () =>
-                    _launchUrl(context, 'https://t.me/mornyecommunity'),
-                showDivider: false,
-              ),
-            ],
-          ),
 
           ...settingsSectionSlivers(
             title: context.l10n.aboutApp,
@@ -298,18 +168,7 @@ class AboutPage extends StatelessWidget {
 
 /// Opens [url]; a link nothing can open says so instead of doing nothing.
 Future<void> _launchUrl(BuildContext context, String url) async {
-  var opened = false;
-  try {
-    opened = await launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
-  } on Object {
-    // Reported below.
-  }
-  if (!opened && context.mounted) {
-    showAppSnackBar(
-      context,
-      content: Text(context.l10n.announcementUnableToOpenLink),
-    );
-  }
+  // Offline-only build: external links are removed.
 }
 
 class _AppHeaderCard extends StatelessWidget {
@@ -451,19 +310,10 @@ class _ContributorItem extends StatelessWidget {
           size: size / 2,
         ),
       );
+      // Offline-only build: no network avatars.
       return ClipRRect(
         borderRadius: BorderRadius.circular(size * 0.3),
-        child: CachedNetworkImage(
-          imageUrl: 'https://github.com/$githubUsername.png',
-          width: size,
-          height: size,
-          fit: BoxFit.cover,
-          memCacheWidth: 120,
-          memCacheHeight: 120,
-          cacheManager: CoverCacheManager.instance,
-          placeholder: (context, url) => fallback,
-          errorWidget: (context, url, error) => fallback,
-        ),
+        child: fallback,
       );
     }
 

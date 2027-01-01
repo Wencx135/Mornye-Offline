@@ -60,23 +60,28 @@ enum HomeSection {
     bool ios = false,
     bool television = false,
   }) => switch (this) {
+    // Offline-only build: download queue, Link, spoken/radio shelves,
+    // wishlist and online recommendation shelves never exist.
     downloads ||
+    link ||
+    spokenContinue ||
+    newEpisodes ||
+    stations ||
+    unfinished ||
+    recommended ||
+    newReleases => false,
     topPicks ||
     recentlyPlayed ||
     shortcuts ||
-    link ||
-    hiRes ||
-    unfinished when television => false,
+    hiRes when television => false,
     pins when television => true,
     // A DAC or exclusive output plays only through the app's own player,
     // and iOS has neither.
     hiRes => player && !ios,
-    downloads => !player,
     topPicks => mornye,
     recentlyPlayed => mornye && player,
     continueListening || quickPlay => player,
     // They are the Radio tab's shelves: without the tab, Home has none.
-    spokenContinue || newEpisodes || stations => player && radio,
     shortcuts => !mornye,
     // Material phones and tablets show the pins among the Shortcuts.
     pins => mornye || desktop,

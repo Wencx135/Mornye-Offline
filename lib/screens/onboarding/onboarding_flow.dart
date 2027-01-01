@@ -200,9 +200,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow>
       ],
       // Someone who restored a backup knows the app already.
       if (setup == null || !setup.backupRestored) ...[
-        OnboardingPage.extensions,
-        OnboardingPage.find,
-        OnboardingPage.save,
+        // Offline-only build: no extensions/find/save (online) tour steps.
         OnboardingPage.library,
         if (_desk != null) OnboardingPage.keyboard,
         if (ref.read(themeProvider).style == AppThemeStyle.material)

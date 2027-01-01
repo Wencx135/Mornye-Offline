@@ -610,21 +610,21 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
       searchEntries: () => searchCatalog.about,
       pageBuilder: () => const AboutPage(),
     );
-    final sources = _Group([library, networkStorage, ?link, ?linkDesktop]);
+    // Offline-only build: no network storage, Link/DLNA, downloads,
+    // extensions, podcasts/radio or donate categories. Only local
+    // settings remain.
     final groups = [
       if (builtInPlayer) ...[
-        _Group([appearance, playback, lyrics, spoken]),
-        sources,
-        _Group([download, extensions, files, metadata]),
+        _Group([appearance, playback, lyrics]),
+        _Group([library]),
+        _Group([files, metadata]),
       ] else ...[
-        // Download focus: what shapes a download leads the list.
-        _Group([download, files, metadata, lyrics, extensions]),
-        sources,
+        _Group([files, metadata, lyrics]),
+        _Group([library]),
         _Group([appearance, playback]),
       ],
       _Group([app, ?outside, ?lockPlayer, ?tvIdle, ?keyboard, cache, backup]),
-      // Support sits with the pages about the app, after the settings.
-      _Group([logs, donate, about]),
+      _Group([logs, about]),
     ];
     // The list changes with the player choice; the open category stays open.
     final previous = _cachedGroups;

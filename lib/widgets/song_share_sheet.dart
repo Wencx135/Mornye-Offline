@@ -93,10 +93,6 @@ Future<void> showSongShare(
                   )),
                 ),
               ),
-              _ShareLinkRow(
-                album: album,
-                onTap: () => SheetFlow.answer(page, (link: true, at: null)),
-              ),
             ],
           ),
         ),
@@ -259,7 +255,6 @@ Future<void> _showSongShare(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               nameRow,
-              linkRow,
               DesktopSheetButtons(
                 children: [
                   DesktopPushButton(
@@ -274,7 +269,7 @@ Future<void> _showSongShare(
       }
       return Padding(
         padding: const EdgeInsets.only(bottom: 16),
-        child: AppSheetOptions(children: [nameRow, linkRow]),
+        child: AppSheetOptions(children: [nameRow]),
       );
     },
   );

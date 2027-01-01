@@ -1,0 +1,6 @@
+# Copy this file to android/key.properties and fill in your own signing info.
+# key.properties and keystore files are gitignored — never commit real values.
+storePassword=change-me
+keyPassword=change-me
+keyAlias=upload
+storeFile=/absolute/path/to/your-keystore.jks

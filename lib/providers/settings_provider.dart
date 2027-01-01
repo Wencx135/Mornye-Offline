@@ -1349,7 +1349,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
       homeLayout: const HomeLayout(),
       homeShortcuts: HomeShortcut.names(HomeShortcut.defaults),
       homeContinueListening: true,
-      homeRecommendations: true,
+      homeRecommendations: false, // offline-only build
     ),
   );
 

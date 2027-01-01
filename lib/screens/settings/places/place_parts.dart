@@ -65,8 +65,16 @@ List<SettingsPart> settingsPlaceParts(
   return [
     for (final part in place.parts)
       if (switch (part) {
+        // Offline-only build: network storage, devices/Link, podcasts,
+        // downloads, extensions, accounts and lyrics sources are removed.
+        SettingsPart.network ||
+        SettingsPart.devices ||
+        SettingsPart.spoken ||
+        SettingsPart.quality ||
+        SettingsPart.extensions ||
+        SettingsPart.accounts ||
+        SettingsPart.sources => false,
         SettingsPart.output => builtInPlayer && playbackHasOutput,
-        SettingsPart.devices => linked(),
         SettingsPart.lock => builtInPlayer && hasLockPlayer,
         SettingsPart.player ||
         SettingsPart.sound ||

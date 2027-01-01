@@ -19,16 +19,22 @@ enum HomeShortcut {
   /// versions read it as an unknown name and fill the slot.
   static const removedName = 'none';
 
-  static const defaults = [shuffle, equalizer, listeningStats, networkStorage];
+  static const defaults = [shuffle, equalizer, listeningStats, loved];
 
   /// Shortcuts that only work with the built-in player.
   static const playerOnly = {shuffle, equalizer, listeningStats};
 
   /// The shortcuts Home can offer: all of them, or without [playerOnly]
   /// while another app plays the music.
+  /// Offline-only build: network storage, wishlist, new releases and Link
+  /// shortcuts are never offered.
+  static const _online = {networkStorage, wishlist, newReleases, link};
+
   static List<HomeShortcut> available({required bool player}) => [
     for (final shortcut in values)
-      if (player || !playerOnly.contains(shortcut)) shortcut,
+      if (!_online.contains(shortcut) &&
+          (player || !playerOnly.contains(shortcut)))
+        shortcut,
   ];
 
   /// The shortcuts named in [names], in order: [slotCount] of them, less one

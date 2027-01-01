@@ -49,10 +49,14 @@ class LibraryLayout {
       for (final section in sections)
         if (shows(section)) section,
     ];
-    return shown.isEmpty ? sections : shown;
+    return shown.isEmpty
+        ? [for (final s in sections) if (s != LibrarySection.downloads) s]
+        : shown;
   }
 
-  bool shows(LibrarySection section) => !hidden.contains(section.name);
+  // Offline-only build: the downloads section never shows.
+  bool shows(LibrarySection section) =>
+      section != LibrarySection.downloads && !hidden.contains(section.name);
 
   LibraryLayout withOrder(List<LibrarySection> sections) => LibraryLayout(
     order: [for (final section in sections) section.name],

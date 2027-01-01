@@ -183,10 +183,25 @@ Future<bool> showContextMenu(
   bool flat = false,
 }) async {
   final mornye = context.isMornye;
+  // Offline-only build: download/wishlist/website/online-find actions
+  // never appear on any menu.
+  const onlineKinds = {
+    MenuKind.download,
+    MenuKind.downloadNext,
+    MenuKind.wishlist,
+    MenuKind.website,
+    MenuKind.downloadEpisode,
+    MenuKind.findDetails,
+    MenuKind.findLyrics,
+  };
+  bool offline(ContextMenuAction action) =>
+      !onlineKinds.contains(action.kind);
+  quickActions = [for (final action in quickActions) if (offline(action)) action];
   final visible = [
     if (!mornye && quickActions.isNotEmpty) quickActions,
     for (final group in groups)
-      if (group.isNotEmpty) group,
+      if (group.any(offline))
+        [for (final action in group) if (offline(action)) action],
   ];
   if (visible.isEmpty && quickActions.isEmpty) return false;
   final navigator = Navigator.of(context, rootNavigator: true);

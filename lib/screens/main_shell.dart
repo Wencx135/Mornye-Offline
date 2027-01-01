@@ -692,6 +692,9 @@ class _MainShellState extends ConsumerState<MainShell>
   }
 
   Future<void> _handleSharedUrl(String url) async {
+    // Offline-only build: shared links are never resolved online.
+    return;
+    // ignore: dead_code
     if (!mounted) return;
 
     // A podcast feed opens its show before any extension reads the link:
@@ -1547,34 +1550,6 @@ class _MainShellState extends ConsumerState<MainShell>
           child: _libraryRoot,
         ),
       ),
-      if (showRadio)
-        _TabNavigator(
-          key: const ValueKey('tab-radio'),
-          navigatorKey: ShellNavigationService.radioTabNavigatorKey,
-          heroAnimationsEnabled: heroAnimationsEnabled,
-          child: const _TvTabRoot(television: TvRadioPage(), child: RadioTab()),
-        ),
-      if (showStore)
-        _TabNavigator(
-          key: const ValueKey('tab-repo'),
-          navigatorKey: _repoTabNavigatorKey,
-          observers: [_repoPreviewStopObserver],
-          heroAnimationsEnabled: heroAnimationsEnabled,
-          child: const _TvTabRoot(
-            television: TvPageFrame(child: RepoTab()),
-            child: RepoTab(),
-          ),
-        ),
-      _TabNavigator(
-        key: const ValueKey('tab-search'),
-        navigatorKey: _searchTabNavigatorKey,
-        observers: [_searchPreviewStopObserver],
-        heroAnimationsEnabled: heroAnimationsEnabled,
-        child: const _TvTabRoot(
-          television: TvSearchPage(),
-          child: HomeTab(mode: HomeTabMode.search),
-        ),
-      ),
       // Without its tab Settings opens as a page. The Mornye style on a TV
       // keeps its categories over the whole screen.
       if (settingsTab && isAndroidTv && context.isMornye)
@@ -1634,9 +1609,7 @@ class _MainShellState extends ConsumerState<MainShell>
               (index) => LazyTabView(
                 index: index.clamp(0, maxIndex),
                 cacheLeaving: cacheLeaving,
-                preloadKeys: isAndroidTv
-                    ? const {}
-                    : {const ValueKey('tab-search')},
+                preloadKeys: const {},
                 // A phone cross-fades its tabs as the platform's music app
                 // does, briefly, so the glass bar's backdrop settles soon.
                 fade: context.isMornye && !isDesktopPlatform && !isAndroidTv

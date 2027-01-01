@@ -58,6 +58,9 @@ final libraryArtistPictureProvider = FutureProvider.autoDispose
 /// The extensions a name is searched in, in the order the app looks
 /// metadata up: the Metadata Priority first.
 final artistPictureSourcesProvider = Provider<List<ArtistPictureSource>>((ref) {
+  // Offline-only build: artist pictures are never searched online.
+  return const [];
+  // ignore: dead_code
   final extensions = ref.watch(extensionProvider);
   final order = metadataLookupOrder(
     extensionState: extensions,

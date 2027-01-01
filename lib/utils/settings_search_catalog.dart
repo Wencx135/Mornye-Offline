@@ -563,30 +563,6 @@ class SettingsSearchCatalog {
              keywords: const ['rescan all'],
            ),
            SettingsSearchEntry(
-             icon: Icons.travel_explore,
-             title: l10n.libraryReEnrichAll,
-             subtitle: l10n.libraryReEnrichAllSubtitle,
-             keywords: const [
-               're-enrich',
-               'reenrich',
-               'metadata',
-               'tags',
-               'retag',
-             ],
-           ),
-           SettingsSearchEntry(
-             icon: Icons.image_search_outlined,
-             title: l10n.libraryFindArtwork,
-             subtitle: l10n.libraryFindArtworkSubtitle,
-             keywords: const [
-               'album art',
-               'cover',
-               'artwork',
-               'animated cover',
-               'motion cover',
-             ],
-           ),
-           SettingsSearchEntry(
              icon: Icons.cleaning_services_outlined,
              title: l10n.libraryCleanupMissingFiles,
              subtitle: l10n.libraryCleanupMissingFilesSubtitle,
@@ -1288,70 +1264,9 @@ class SettingsSearchCatalog {
        ),
        metadata = [
          SettingsSearchEntry(
-           icon: Icons.format_list_bulleted,
-           title: l10n.metadataSeparators,
-           keywords: const [
-             'separator',
-             'delimiter',
-             'composer',
-             'genre',
-             'album artist',
-           ],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.sell_outlined,
-           title: l10n.optionsEmbedMetadata,
-           keywords: const ['tags', 'write metadata'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.sell_outlined,
-           title: l10n.downloadMetadataTags,
-           keywords: [
-             l10n.editMetadataFieldComment,
-             l10n.editMetadataFieldGenre,
-             l10n.editMetadataFieldLabel,
-             l10n.editMetadataFieldComposer,
-             l10n.editMetadataFieldCopyright,
-             'isrc',
-             'upc',
-           ],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.people_alt_outlined,
-           title: l10n.optionsArtistTagMode,
-           keywords: const [
-             'artist separator',
-             'multiple artists',
-             'primary artist',
-           ],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.photo_size_select_large_outlined,
-           title: l10n.optionsEmbeddedCoverSize,
-           subtitle: l10n.optionsEmbeddedCoverSizeDescription,
-           keywords: const ['cover size', 'artwork resolution', 'resize image'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.graphic_eq,
-           title: l10n.optionsReplayGain,
-           keywords: const ['volume normalization', 'loudness'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.source_outlined,
-           title: l10n.metadataProvidersTitle,
-           subtitle: l10n.metadataProvidersSubtitle,
-           keywords: const ['metadata priority', 'tag provider'],
-         ),
-         SettingsSearchEntry(
            icon: Icons.filter_list_outlined,
            title: l10n.downloadDeduplication,
            keywords: const ['duplicate download', 'same song'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.library_music_outlined,
-           title: l10n.downloadQualityVariants,
-           subtitle: l10n.downloadQualityVariantsDescription,
-           keywords: const ['different quality', 'multiple versions'],
          ),
        ],
        outside = _forPlayer(
@@ -1385,27 +1300,10 @@ class SettingsSearchCatalog {
                keywords: const ['live update', 'live activity', 'percent'],
              ),
            SettingsSearchEntry(
-             icon: Icons.download_done_outlined,
-             title: l10n.outsideNoticeDownloads,
-             keywords: const ['notification', 'alert', 'download'],
-           ),
-           SettingsSearchEntry(
              icon: Icons.library_music_outlined,
              title: l10n.outsideNoticeLibrary,
              keywords: const ['notification', 'alert', 'scan'],
            ),
-           SettingsSearchEntry(
-             icon: Icons.podcasts,
-             title: l10n.settingsPodcastNotice,
-             subtitle: l10n.settingsPodcastNoticeSubtitle,
-             keywords: const ['podcast', 'notification', 'alert'],
-           ),
-           if (defaultTargetPlatform != TargetPlatform.iOS)
-             SettingsSearchEntry(
-               icon: Icons.new_releases_outlined,
-               title: l10n.outsideNoticeVersions,
-               keywords: const ['notification', 'alert', 'update'],
-             ),
            if (!isDesktopPlatform && !isAndroidTv)
              SettingsSearchEntry(
                icon: Icons.style_outlined,
@@ -1419,12 +1317,6 @@ class SettingsSearchCatalog {
                title: l10n.appearancePlayerWidget,
                subtitle: l10n.appearancePlayerWidgetSubtitle,
                keywords: const ['widget', 'launcher', 'home screen', 'opacity'],
-             ),
-             SettingsSearchEntry(
-               icon: Icons.downloading_outlined,
-               title: l10n.outsideDownloadsWidget,
-               subtitle: l10n.outsideDownloadsWidgetSubtitle,
-               keywords: const ['widget', 'launcher', 'home screen', 'queue'],
              ),
            ],
          ],
@@ -1662,20 +1554,6 @@ class SettingsSearchCatalog {
              keywords: const ['romanization', 'romaji', 'pinyin', 'main line'],
            ),
            SettingsSearchEntry(
-             icon: Icons.auto_awesome_outlined,
-             title: l10n.lyricsAiTranslation,
-             keywords: const [
-               'translate lyrics',
-               'api key',
-               'openai',
-               'gemini',
-               'claude',
-               'openrouter',
-               'aimlapi',
-               'ollama',
-             ],
-           ),
-           SettingsSearchEntry(
              icon: Icons.subtitles_outlined,
              title: l10n.optionsEmbedLyrics,
              keywords: const ['write lyrics', 'lrc'],
@@ -1844,127 +1722,6 @@ class SettingsSearchCatalog {
          ),
        ],
        files = [
-         SettingsSearchEntry(
-           icon: Icons.folder_outlined,
-           title: l10n.downloadDirectory,
-           keywords: const ['download folder', 'saf', 'storage path'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.dns_outlined,
-           title: l10n.networkDownloadDestination,
-           keywords: const ['nas', 'smb', 'network share', 'server folder'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.text_fields,
-           title: l10n.downloadFilenameFormat,
-           keywords: const ['file naming', 'template'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.music_note_outlined,
-           title: l10n.downloadSingleFilenameFormat,
-           keywords: const ['single naming', 'file template'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.image_outlined,
-           title: l10n.downloadSaveFolderCover,
-           subtitle: l10n.downloadSaveFolderCoverSubtitle,
-           keywords: const ['folder.jpg', 'cover file', 'album art', 'artwork'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.photo_size_select_large_outlined,
-           title: l10n.downloadFolderCoverSize,
-           subtitle: l10n.downloadFolderCoverSizeDescription,
-           keywords: const ['cover resolution', 'folder.jpg size', 'resize'],
-           // Shown only while covers are saved, so land on that switch.
-           targetLabel: l10n.downloadSaveFolderCover,
-         ),
-         SettingsSearchEntry(
-           icon: Icons.motion_photos_on_outlined,
-           title: l10n.downloadSaveMotionArtwork,
-           subtitle: l10n.downloadSaveMotionArtworkSubtitle,
-           keywords: const ['cover.mp4', 'motion cover', 'video', 'animation'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.library_music_outlined,
-           title: l10n.downloadSeparateSinglesFolder,
-           keywords: const ['singles directory'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.folder_outlined,
-           title: l10n.downloadAlbumFolderStructure,
-           keywords: const ['album directory', 'folder template'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.create_new_folder_outlined,
-           title: l10n.downloadFolderOrganization,
-           keywords: const ['organize folders', 'directory layout'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.folder_copy_outlined,
-           title: l10n.downloadFolderTemplate,
-           keywords: const [
-             'folder placeholders',
-             'custom path',
-             'release date',
-             'subfolders',
-             'upc',
-           ],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.playlist_play_outlined,
-           title: l10n.downloadCreatePlaylistSourceFolder,
-           keywords: const ['playlist directory'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.person_search_outlined,
-           title: l10n.downloadUseAlbumArtistForFolders,
-           keywords: const ['album artist directory'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.filter_alt_outlined,
-           title: l10n.downloadArtistNameFilters,
-           keywords: const ['artist folder filter'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.person_outline,
-           title: l10n.downloadUsePrimaryArtistOnly,
-           keywords: const ['main artist folder'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.group_remove_outlined,
-           title: l10n.downloadFilterContributing,
-           keywords: const ['featured artist folder'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.drive_file_move_outlined,
-           title: l10n.reorganizeLibraryTitle,
-           subtitle: l10n.reorganizeLibrarySubtitle,
-           keywords: const [
-             'reorganize library',
-             'move files',
-             'rename files',
-             'existing downloads',
-           ],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.folder_delete_outlined,
-           title: l10n.removeEmptyFoldersTitle,
-           subtitle: l10n.removeEmptyFoldersSubtitle,
-           keywords: const [
-             'empty folders',
-             'delete folder',
-             'artist folder',
-             'album folder',
-             'clean up',
-           ],
-         ),
-         if (defaultTargetPlatform == TargetPlatform.android)
-           SettingsSearchEntry(
-             icon: Icons.folder_special_outlined,
-             title: l10n.allFilesAccess,
-             subtitle: l10n.allFilesAccessDescription,
-             keywords: const ['storage permission', 'manage files'],
-           ),
        ],
        app = [
          SettingsSearchEntry(
@@ -1990,32 +1747,9 @@ class SettingsSearchCatalog {
              keywords: const ['bottom bar', 'navbar', 'tab bar', 'buttons'],
            ),
          SettingsSearchEntry(
-           icon: Icons.extension,
-           title: l10n.optionsExtensionStore,
-           subtitle: l10n.optionsExtensionStoreSubtitle,
-           keywords: const ['repository', 'plugin store'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.update,
-           title: l10n.optionsAutoUpdateExtensions,
-           subtitle: l10n.optionsAutoUpdateExtensionsSubtitle,
-           keywords: const ['extension updates', 'auto update', 'repository'],
-         ),
-         SettingsSearchEntry(
            icon: Icons.open_in_browser,
            title: l10n.extensionVerificationBrowserTitle,
            keywords: const ['captcha', 'turnstile', 'external browser'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.system_update,
-           title: l10n.optionsCheckUpdates,
-           subtitle: l10n.optionsCheckUpdatesSubtitle,
-           keywords: const ['app update'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.new_releases,
-           title: l10n.optionsUpdateChannel,
-           keywords: const ['stable', 'preview', 'beta'],
          ),
          SettingsSearchEntry(
            icon: Icons.cleaning_services_outlined,
@@ -2089,12 +1823,6 @@ class SettingsSearchCatalog {
            title: l10n.cacheTrackLookup,
            subtitle: l10n.cacheTrackLookupDesc,
            keywords: const ['search cache'],
-         ),
-         SettingsSearchEntry(
-           icon: Icons.image_search_outlined,
-           title: l10n.cacheRepairArtwork,
-           subtitle: l10n.cacheRepairArtworkDesc,
-           keywords: const ['artwork', 'album cover', 'csv', 'playlist'],
          ),
          SettingsSearchEntry(
            icon: Icons.cleaning_services_outlined,

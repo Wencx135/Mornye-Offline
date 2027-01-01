@@ -141,6 +141,9 @@ extension _MainShellStartupPrompts on _MainShellState {
   }
 
   Future<bool> _checkForUpdates() async {
+    // Offline-only build: never check for updates.
+    return false;
+    // ignore: dead_code
     if (_hasCheckedUpdate) return false;
     _hasCheckedUpdate = true;
 
@@ -177,6 +180,9 @@ extension _MainShellStartupPrompts on _MainShellState {
   }
 
   Future<void> _checkAppAnnouncement() async {
+    // Offline-only build: no remote announcements.
+    return;
+    // ignore: dead_code
     if (_hasCheckedAppAnnouncement) return;
     _hasCheckedAppAnnouncement = true;
 

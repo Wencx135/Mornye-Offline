@@ -122,10 +122,8 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
 
   /// Android 17 asks for Nearby devices before LAN access, which Mornye Link
   /// and network storage need. Earlier releases allow it without asking.
-  bool get _asksNearby =>
-      _platform == TargetPlatform.android &&
-      !isAndroidTv &&
-      _androidSdkVersion >= 37;
+  // Offline-only build: no Link/network storage, so no Nearby ticket.
+  bool get _asksNearby => false;
 
   void _setState(VoidCallback fn) => setState(fn);
 

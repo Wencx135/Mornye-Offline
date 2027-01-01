@@ -896,18 +896,6 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
                     title: context.l10n.cacheSectionMaintenance,
                     children: [
                       SettingsItem(
-                        icon: Icons.image_search_outlined,
-                        title: context.l10n.cacheRepairArtwork,
-                        subtitle: context.l10n.cacheRepairArtworkDesc,
-                        onTap: _isBusy ? null : _repairArtwork,
-                        trailing: _busyAction == 'repair_artwork'
-                            ? const AppLoadingIndicator(
-                                size: 18,
-                                strokeWidth: 2,
-                              )
-                            : null,
-                      ),
-                      SettingsItem(
                         icon: Icons.cleaning_services_outlined,
                         title: context.l10n.cacheCleanupUnused,
                         subtitle: context.l10n.cacheCleanupUnusedDesc,

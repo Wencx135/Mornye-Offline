@@ -14,8 +14,9 @@ bool shellPhoneLayout(Size size) => size.shortestSide < 600;
 bool shellSettingsIsTab({required bool mornye, required bool showRadio}) =>
     isDesktopPlatform || isAndroidTv || (!mornye && !showRadio);
 
-/// The destinations in order: Home, Library, Radio when switched on, the
-/// Store when shown, Search, then Settings where it is a destination.
+/// Offline-only build: the destinations are Home, Library, then Settings
+/// where it is a destination. Radio, the extension Store and online Search
+/// are removed, whatever the stored settings say.
 List<ShellTab> shellTabOrder({
   required bool showRadio,
   required bool showStore,
@@ -23,9 +24,6 @@ List<ShellTab> shellTabOrder({
 }) => [
   ShellTab.home,
   ShellTab.library,
-  if (showRadio) ShellTab.radio,
-  if (showStore) ShellTab.repository,
-  ShellTab.search,
   if (settingsTab) ShellTab.settings,
 ];
 
@@ -124,6 +122,10 @@ class ShellNavigationService {
     bool identify = false,
     bool atLaunch = false,
   }) {
+    // Offline-only build: online Search and song identification are
+    // removed, so every search request is dropped.
+    return;
+    // ignore: dead_code
     // app_links can replay the launch URL before setup or startup finishes.
     if (!requestTab(ShellTab.search)) {
       if (atLaunch || (query != null && query.trim().isNotEmpty)) {
@@ -189,11 +191,7 @@ class ShellNavigationService {
       GlobalKey<NavigatorState>();
 
   static int _currentTabIndex = 0;
-  static List<ShellTab> _tabs = const [
-    ShellTab.home,
-    ShellTab.library,
-    ShellTab.search,
-  ];
+  static List<ShellTab> _tabs = const [ShellTab.home, ShellTab.library];
   static Object? _tabSelectionOwner;
   static ValueChanged<ShellTab>? _tabSelectionHandler;
   static bool Function(String id)? _libraryLinkHandler;
@@ -230,6 +228,12 @@ class ShellNavigationService {
   }
 
   static bool requestTab(ShellTab tab) {
+    // Offline-only build: Radio, the Store and online Search do not exist.
+    if (tab == ShellTab.radio ||
+        tab == ShellTab.repository ||
+        tab == ShellTab.search) {
+      return false;
+    }
     final handler = _tabSelectionHandler;
     if (handler == null) return false;
     handler(tab);

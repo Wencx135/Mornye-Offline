@@ -35,6 +35,9 @@ class _SongMixerSettingsPageState extends ConsumerState<SongMixerSettingsPage> {
   SongPartsModel get _model => ref.read(songPartsModelProvider.notifier);
 
   Future<void> _download() async {
+    // Offline-only build: the separation model is never downloaded.
+    return;
+    // ignore: dead_code
     try {
       await _model.download();
     } catch (error) {
@@ -78,12 +81,8 @@ class _SongMixerSettingsPageState extends ConsumerState<SongMixerSettingsPage> {
         onPressed: () => unawaited(_delete()),
       );
     } else {
-      action = AppIconButton(
-        key: const ValueKey('song-parts-download'),
-        tooltip: l10n.dialogDownload,
-        icon: const AppIcon(Icons.download_outlined),
-        onPressed: () => unawaited(_download()),
-      );
+      // Offline-only build: no model download button.
+      action = const SizedBox.shrink();
     }
     return SettingsItem(
       key: const ValueKey('song-parts-model'),

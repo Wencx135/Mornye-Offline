@@ -131,10 +131,11 @@ class CollectionHeaderActions extends StatelessWidget {
     final mornye = context.isMornye;
     final place = HeroScope.placeOf(context);
     if (place == HeroPlace.corner) {
+      // Offline-only build: no download-all button.
       return HeroMainButton(
-        icon: downloadIcon,
-        label: context.l10n.downloadAllCount(tracks.length),
-        onPressed: enabled ? onDownloadAll : null,
+        icon: addToPlaylistIcon,
+        label: context.l10n.tooltipAddToPlaylist,
+        onPressed: enabled ? onAddToPlaylist : null,
       );
     }
     final love = Consumer(
@@ -195,28 +196,15 @@ class CollectionHeaderActions extends StatelessWidget {
         spacing: mornye ? 12 : 10,
         // A narrow Material header shortens the download label rather than
         // pushing the last button out.
-        children: [
-          love,
-          mornye ? download : Flexible(child: download),
-          addToPlaylist,
-        ],
+        children: [love, addToPlaylist],
       );
     }
     if (mornye) {
       return Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          love,
-          const SizedBox(width: 16),
-          Flexible(child: SizedBox(width: 172, child: download)),
-          const SizedBox(width: 16),
-          addToPlaylist,
-        ],
+        children: [love, const SizedBox(width: 16), addToPlaylist],
       );
     }
-    return ExpressiveButtonGroup(
-      flexible: const {1},
-      children: [love, download, addToPlaylist],
-    );
+    return ExpressiveButtonGroup(children: [love, addToPlaylist]);
   }
 }

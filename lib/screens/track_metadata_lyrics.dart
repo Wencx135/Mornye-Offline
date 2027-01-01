@@ -221,7 +221,7 @@ extension _TrackMetadataLyricsAndSaving on _TrackMetadataScreenState {
                 ),
                 ExpressiveButton(
                   text: true,
-                  onPressed: _fetchLyrics,
+                  onPressed: () => _fetchLyrics(checkEmbedded: true),
                   child: Text(context.l10n.dialogRetry),
                 ),
               ],
@@ -303,15 +303,6 @@ extension _TrackMetadataLyricsAndSaving on _TrackMetadataScreenState {
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
-              Center(
-                child: ExpressiveButton(
-                  tonal: true,
-                  onPressed: _fetchLyrics,
-                  icon: const Icon(Icons.cloud_download_outlined),
-                  child: Text(context.l10n.trackFetchOnlineLyrics),
-                ),
-              ),
             ],
           )
         else
@@ -355,7 +346,7 @@ extension _TrackMetadataLyricsAndSaving on _TrackMetadataScreenState {
           title: _lyricsError!,
           trailing: ExpressiveButton(
             text: true,
-            onPressed: _fetchLyrics,
+            onPressed: () => _fetchLyrics(checkEmbedded: true),
             child: Text(l10n.dialogRetry),
           ),
         )
@@ -498,7 +489,7 @@ extension _TrackMetadataLyricsAndSaving on _TrackMetadataScreenState {
                     _lyricsError!,
                     style: body.copyWith(color: colorScheme.error),
                   ),
-                  button(l10n.dialogRetry, _fetchLyrics),
+                  button(l10n.dialogRetry, () => _fetchLyrics(checkEmbedded: true)),
                 ] else if (_isInstrumental)
                   Text(
                     l10n.trackInstrumental,
@@ -525,7 +516,6 @@ extension _TrackMetadataLyricsAndSaving on _TrackMetadataScreenState {
                     l10n.trackLyricsNotInFile,
                     style: note.copyWith(fontSize: 13),
                   ),
-                  button(l10n.trackFetchOnlineLyrics, _fetchLyrics),
                 ] else
                   button(
                     l10n.trackLoadLyrics,
@@ -653,8 +643,9 @@ extension _TrackMetadataLyricsAndSaving on _TrackMetadataScreenState {
   /// With [checkEmbedded], lyrics embedded in an existing file win; the
   /// "Load Lyrics" button uses that.
   Future<void> _fetchLyrics({bool checkEmbedded = false}) async {
+    // Offline-only build: only embedded/file lyrics are read.
+    if (!checkEmbedded) return;
     if (_lyricsLoading) return;
-    if (!checkEmbedded && _canEditMetadataFile) return _findLyrics();
     final sourcePath = cleanFilePath;
     // A swipe to another song while the lyrics load drops them.
     bool isCurrent() => mounted && sourcePath == cleanFilePath;
@@ -760,6 +751,9 @@ extension _TrackMetadataLyricsAndSaving on _TrackMetadataScreenState {
   /// Shows what the providers have before anything is written: the lyrics are
   /// saved in the song once the person agrees to them.
   Future<void> _findLyrics() async {
+    // Offline-only build: lyrics are never searched online.
+    return;
+    // ignore: dead_code
     if (_isEmbedding) return;
     final sourcePath = cleanFilePath;
     final path = rawFilePath;

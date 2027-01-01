@@ -105,6 +105,9 @@ class ExtensionAutoUpdateNotifier extends Notifier<ExtensionAutoUpdateNotice?> {
   }
 
   Future<void> _run() async {
+    // Offline-only build: the extension store is never refreshed.
+    return;
+    // ignore: dead_code
     try {
       if (!await RepoNotifier.hasSavedRegistryUrls()) return;
       await ref.read(extensionProvider.notifier).ensureInitialized();

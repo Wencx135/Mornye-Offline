@@ -147,6 +147,9 @@ class PreviewButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Offline-only build: no online previews.
+    return const SizedBox.shrink();
+    // ignore: dead_code
     final colorScheme = Theme.of(context).colorScheme;
     final filled = overArtwork && !context.isMornye;
     final preview = follow(context, ref, track, onPreview: onPreview);

@@ -250,14 +250,14 @@ List<List<ContextMenuAction>> libraryTrackMenuGroups(
         ContextMenuAction(
           icon: Icons.download_outlined,
           label: l10n.trackRedownload,
-          kind: MenuKind.hostedTool,
+          kind: MenuKind.download, // offline-only: filtered out
           onSelected: redownloadAction,
         ),
       if (flacEligible.isNotEmpty)
         ContextMenuAction(
           icon: Icons.download_for_offline_outlined,
           label: '${l10n.queueFlacAction} (${flacEligible.length})',
-          kind: MenuKind.hostedTool,
+          kind: MenuKind.download, // offline-only: filtered out
           onSelected: () => queueLocalTracksAsFlac(
             root,
             ref,

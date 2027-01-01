@@ -315,6 +315,9 @@ class ExtensionNotifier extends Notifier<ExtensionState> {
     List<Extension> extensions, {
     bool force = false,
   }) {
+    // Offline-only build: no extension health checks.
+    return;
+    // ignore: dead_code
     for (final ext in extensions) {
       if (!ext.enabled || !ext.hasServiceHealth) continue;
       unawaited(checkExtensionHealth(ext.id, force: force));

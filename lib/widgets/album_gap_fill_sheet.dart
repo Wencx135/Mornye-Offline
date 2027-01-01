@@ -86,6 +86,12 @@ List<ContextMenuAction> albumGapMenuActions(
   BuildContext context,
   WidgetRef ref,
   AlbumGap? gap,
+) => const []; // Offline-only build: no gap-fill downloads.
+// ignore: dead_code
+List<ContextMenuAction> _albumGapMenuActionsUnused(
+  BuildContext context,
+  WidgetRef ref,
+  AlbumGap? gap,
 ) => [
   if (gap != null)
     ContextMenuAction(
@@ -104,7 +110,10 @@ class AlbumGapFillButton extends ConsumerWidget {
   final AlbumGap? album;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => ExpressiveButton(
+  Widget build(BuildContext context, WidgetRef ref) =>
+      const SizedBox.shrink(); // Offline-only build.
+  // ignore: dead_code
+  Widget _buildUnused(BuildContext context, WidgetRef ref) => ExpressiveButton(
     text: true,
     style: TextButton.styleFrom(
       visualDensity: VisualDensity.compact,
@@ -128,6 +137,9 @@ class AlbumMissingSongsSliver extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Offline-only build.
+    return const SliverToBoxAdapter(child: SizedBox.shrink());
+    // ignore: dead_code
     final missing = gap?.missing;
     return LateSliver(sliver: missing == null ? null : _note(context, missing));
   }

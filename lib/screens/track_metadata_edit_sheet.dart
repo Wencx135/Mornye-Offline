@@ -365,6 +365,9 @@ class _EditMetadataSheetState extends State<EditMetadataSheet> {
   /// Lets the user compare every enabled lyrics provider's result and puts
   /// the chosen lyrics in the field (saved with the other edits).
   Future<void> _findLyricsOnline() async {
+    // Offline-only build: lyrics are never searched online.
+    return;
+    // ignore: dead_code
     final title = _form['title']!.text.trim();
     final credits = _form['artist']!.text.trim();
     final artist = credits.isNotEmpty
@@ -745,59 +748,6 @@ class _EditMetadataSheetState extends State<EditMetadataSheet> {
                         maxLines: 8,
                         keyboard: TextInputType.multiline,
                       ),
-                      if (info)
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(
-                            start:
-                                metadataEditorLabelWidth + desktopInfoLabelGap,
-                          ),
-                          child: Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: SettingsFormPushButton(
-                              key: const ValueKey('find-lyrics-online'),
-                              title: context.l10n.editMetadataLyricsSearch,
-                              onPressed: _fetching || _saving
-                                  ? null
-                                  : _findLyricsOnline,
-                            ),
-                          ),
-                        )
-                      else if (phone)
-                        // A tonal step under the field, below the one Save.
-                        SizedBox(
-                          width: double.infinity,
-                          child: ExpressiveButton(
-                            key: const ValueKey('find-lyrics-online'),
-                            tonal: true,
-                            onPressed: _fetching || _saving
-                                ? null
-                                : _findLyricsOnline,
-                            icon: const Icon(Icons.manage_search),
-                            child: Text(context.l10n.editMetadataLyricsSearch),
-                          ),
-                        )
-                      else
-                        SizedBox(
-                          width: double.infinity,
-                          child: AppActionButton(
-                            key: const ValueKey('find-lyrics-online'),
-                            outlined: true,
-                            glass: false,
-                            tonal: true,
-                            onPressed: _fetching || _saving
-                                ? null
-                                : _findLyricsOnline,
-                            style: OutlinedButton.styleFrom(
-                              backgroundColor: cs.surfaceContainerHigh,
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            icon: const Icon(Icons.manage_search),
-                            label: Text(context.l10n.editMetadataLyricsSearch),
-                          ),
-                        ),
                     ],
                   ),
                   ListenableBuilder(

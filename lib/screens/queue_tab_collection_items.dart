@@ -891,9 +891,7 @@ extension _QueueTabCollectionItemWidgets on _QueueTabState {
     LibraryCollectionsState collectionState,
   ) {
     final entries = <_CollectionEntry>[];
-    if (collectionState.wishlistCount > 0) {
-      entries.add(_CollectionEntry.wishlist);
-    }
+    // Offline-only build: no wishlist entry.
     if (collectionState.lovedCount > 0) {
       entries.add(_CollectionEntry.loved);
     }

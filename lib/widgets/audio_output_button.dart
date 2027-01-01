@@ -236,61 +236,6 @@ class _AudioOutputButtonState extends State<AudioOutputButton> {
               leading: systemOutputGlyph(context),
               onTap: () => SheetFlow.answer(context, _OutputChoice.system),
             ),
-            AppSheetOption(
-              key: const ValueKey('audio-output-cast'),
-              title: Text(
-                castLive
-                    ? output.deviceName ?? l10n.audioOutputCast
-                    : l10n.audioOutputCast,
-              ),
-              subtitle: Text(
-                l10n.audioOutputCastDescription(
-                  castKindNames(l10n, split ? {CastKind.cast} : null),
-                ),
-              ),
-              leading: Icon(castLive ? Icons.cast_connected : Icons.cast),
-              onTap: () => SheetFlow.answer(context, _OutputChoice.cast),
-            ),
-            if (split)
-              AppSheetOption(
-                key: const ValueKey('audio-output-cast-other'),
-                title: Text(
-                  otherLive
-                      ? output.deviceName ?? l10n.audioOutputCastOther
-                      : l10n.audioOutputCastOther,
-                ),
-                subtitle: Text(
-                  l10n.audioOutputCastDescription(
-                    castKindNames(l10n, CastKind.others),
-                  ),
-                ),
-                leading: Icon(
-                  otherLive ? Icons.cast_connected : Icons.speaker_outlined,
-                ),
-                onTap: () => SheetFlow.answer(context, _OutputChoice.otherCast),
-              ),
-            // The paired computer, which can play in this phone's place.
-            if (client != null)
-              AppSheetOption(
-                key: const ValueKey('audio-output-link'),
-                title: Text(l10n.linkDevicesTitle),
-                subtitle: Text(
-                  remote == null
-                      ? linkDesktopName(client)
-                      : l10n.linkPlayingOn(remote.name),
-                ),
-                leading: const Icon(Icons.computer),
-                onTap: () =>
-                    SheetFlow.answer(context, _OutputChoice.linkDevices),
-              ),
-            if (output.connected)
-              AppSheetOption(
-                key: const ValueKey('audio-output-stop'),
-                title: Text(l10n.audioOutputStopCasting),
-                leading: const Icon(Icons.stop_circle_outlined),
-                onTap: () =>
-                    SheetFlow.answer(context, _OutputChoice.disconnect),
-              ),
           ],
         ),
         const SizedBox(height: 8),
